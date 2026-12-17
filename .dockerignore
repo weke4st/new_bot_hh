@@ -1,0 +1,10 @@
+.git
+.secrets
+.env*
+data
+.venv
+**/node_modules
+**/__pycache__
+**/*.key
+**/*.pem
+**/*.enc

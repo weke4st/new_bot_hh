@@ -1,0 +1,17 @@
+services:
+  bot:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env:ro
+      - ./.secrets:/app/.secrets:ro
+    environment:
+      HEADLESS: "true"
+      TZ: Europe/Moscow
+      GIGACHAT_CA_FILE: ${GIGACHAT_CA_FILE:-}
+    restart: unless-stopped
+    shm_size: "2gb"
+    security_opt:
+      - no-new-privileges:true
